@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Đếm ngược Bảo vệ Đồ án Tốt nghiệp - HCMUS Đợt 2 / 2026</title>
+<meta name="description" content="Đếm ngược ngày bảo vệ đồ án tốt nghiệp HCMUS - Đợt 2 năm học 2025-2026" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎓%3C/text%3E%3C/svg%3E" />
+<style>
+  :root {
+    --bg-1: #0f172a;
+    --bg-2: #1e1b4b;
+    --bg-3: #312e81;
+    --accent: #818cf8;
+    --accent-2: #f472b6;
+    --accent-3: #34d399;
+    --warn: #fbbf24;
+    --danger: #f87171;
+    --text: #e2e8f0;
+    --text-dim: #94a3b8;
+    --card: rgba(255, 255, 255, 0.06);
+    --card-border: rgba(255, 255, 255, 0.12);
+    --done: rgba(255, 255, 255, 0.04);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--text);
+    background: linear-gradient(135deg, var(--bg-1), var(--bg-2) 50%, var(--bg-3));
+    background-attachment: fixed;
+    line-height: 1.55;
+    padding: 24px 16px 64px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+
+  header.hero {
+    text-align: center;
+    padding: 32px 16px 8px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 6px 14px;
+    background: rgba(129, 140, 248, 0.15);
+    border: 1px solid rgba(129, 140, 248, 0.4);
+    color: var(--accent);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: clamp(24px, 4vw, 38px);
+    font-weight: 800;
+    line-height: 1.2;
+    background: linear-gradient(135deg, #fff, var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+  }
+  .hero .sub {
+    color: var(--text-dim);
+    font-size: clamp(14px, 1.6vw, 16px);
+  }
+  .hero .quote {
+    margin-top: 18px;
+    font-style: italic;
+    color: var(--accent-2);
+    font-size: 15px;
+    min-height: 1.6em;
+    transition: opacity 600ms ease;
+  }
+  .hero .quote.fading { opacity: 0; }
+
+  /* Faculty news embed */
+  .news-panel {
+    margin-top: 8px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    overflow: hidden;
+    backdrop-filter: blur(12px);
+  }
+  .news-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    flex-wrap: wrap;
+  }
+  .news-head .nh-title {
+    font-weight: 700;
+    color: #fff;
+    font-size: 15px;
+  }
+  .news-head .nh-sub {
+    color: var(--text-dim);
+    font-size: 13px;
+  }
+  .news-head .nh-actions { margin-left: auto; display: flex; gap: 8px; }
+  .news-head a.btn {
+    background: rgba(129, 140, 248, 0.18);
+    border: 1px solid rgba(129, 140, 248, 0.45);
+    color: var(--accent);
+    padding: 6px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+  .news-head a.btn:hover { background: rgba(129, 140, 248, 0.28); }
+  .news-frame-wrap {
+    position: relative;
+    background: #fff;
+  }
+  .news-frame-wrap iframe {
+    display: block;
+    width: 100%;
+    height: 620px;
+    border: 0;
+  }
+  .news-hint {
+    padding: 10px 18px;
+    color: var(--text-dim);
+    font-size: 12px;
+    background: rgba(0,0,0,0.2);
+    text-align: center;
+  }
+  .news-hint a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .news-hint a:hover { text-decoration: underline; }
+
+  /* Primary countdown */
+  .primary {
+    margin: 28px 0;
+    padding: 28px 22px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .primary-label {
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .primary-title {
+    text-align: center;
+    font-size: clamp(18px, 2.6vw, 22px);
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 18px;
+  }
+  .primary-title .date-strong {
+    color: var(--accent-3);
+  }
+  .countdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .cd-cell {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 16px 8px;
+    text-align: center;
+  }
+  .cd-num {
+    font-size: clamp(28px, 5.5vw, 48px);
+    font-weight: 800;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+  .cd-lbl {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .primary-extra {
+    margin-top: 18px;
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 14px;
+  }
+  .primary-extra strong { color: var(--accent); }
+
+  /* Section heading */
+  .section-h {
+    margin: 36px 0 14px;
+    padding-left: 4px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-h::before {
+    content: "";
+    width: 4px;
+    height: 22px;
+    background: linear-gradient(var(--accent), var(--accent-2));
+    border-radius: 2px;
+  }
+  .section-h .count-pill {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--text-dim);
+    font-weight: 500;
+    background: var(--card);
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--card-border);
+  }
+
+  /* Quick milestones row */
+  .quick-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .quick-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    backdrop-filter: blur(8px);
+  }
+  .quick-card .qc-name {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-bottom: 6px;
+  }
+  .quick-card .qc-date {
+    font-weight: 700;
+    color: #fff;
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+  .quick-card .qc-left {
+    font-size: 13px;
+    color: var(--accent-3);
+    font-weight: 600;
+  }
+  .quick-card.urgent .qc-left { color: var(--warn); }
+  .quick-card.critical .qc-left { color: var(--danger); }
+
+  /* Timeline list */
+  .timeline {
+    margin-top: 6px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    overflow: hidden;
+    backdrop-filter: blur(12px);
+  }
+  .tl-row {
+    display: grid;
+    grid-template-columns: 56px 1fr 160px 120px;
+    gap: 14px;
+    padding: 14px 18px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    align-items: center;
+  }
+  .tl-row:last-child { border-bottom: none; }
+  .tl-row.done { background: var(--done); opacity: 0.55; }
+  .tl-row.today { background: rgba(251, 191, 36, 0.08); }
+  .tl-row.next { background: rgba(52, 211, 153, 0.06); }
+  .tl-stt {
+    font-weight: 700;
+    color: var(--text-dim);
+    text-align: center;
+    font-size: 14px;
+  }
+  .tl-row.next .tl-stt { color: var(--accent-3); }
+  .tl-row.today .tl-stt { color: var(--warn); }
+  .tl-name {
+    color: #fff;
+    font-size: 14.5px;
+    font-weight: 500;
+  }
+  .tl-name .actor {
+    display: inline-block;
+    margin-left: 8px;
+    font-size: 11px;
+    color: var(--text-dim);
+    background: rgba(255,255,255,0.06);
+    padding: 2px 8px;
+    border-radius: 999px;
+    vertical-align: middle;
+  }
+  .tl-name .note {
+    display: block;
+    margin-top: 4px;
+    font-size: 12.5px;
+    color: var(--text-dim);
+    font-weight: 400;
+    font-style: italic;
+  }
+  .tl-date {
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .tl-row.done .tl-date { color: var(--text-dim); text-decoration: line-through; }
+  .tl-status {
+    text-align: right;
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .tl-status.s-done { color: var(--text-dim); }
+  .tl-status.s-near { color: var(--warn); }
+  .tl-status.s-future { color: var(--accent-3); }
+  .tl-status.s-today { color: var(--danger); animation: pulse 1.5s ease-in-out infinite; }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 32px;
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 12.5px;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  /* Mobile */
+  @media (max-width: 720px) {
+    .tl-row {
+      grid-template-columns: 36px 1fr;
+      gap: 8px 10px;
+      padding: 12px 14px;
+    }
+    .tl-date {
+      grid-column: 2;
+      font-size: 13px;
+    }
+    .tl-status {
+      grid-column: 2;
+      text-align: left;
+    }
+    .countdown { gap: 6px; }
+    .cd-cell { padding: 12px 4px; border-radius: 10px; }
+    body { padding: 16px 10px 48px; }
+    .primary { padding: 22px 14px; border-radius: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="badge">🎓 HCMUS · Đồ án Tốt nghiệp · Đợt 2 · 2025-2026</div>
+    <h1>Đếm ngược Ngày Bảo vệ Đồ án Tốt nghiệp</h1>
+    <div class="sub">Đại học Khoa học Tự nhiên - ĐHQG TP.HCM</div>
+    <div class="quote" id="rotatingQuote">"Đường dài không sợ - sợ chùn chân ✨"</div>
+  </header>
+
+  <section class="primary">
+    <div class="primary-label">⏳ Còn lại đến ngày bảo vệ chính (TTDATN)</div>
+    <div class="primary-title">Bảo vệ Đồ án Tốt nghiệp · <span class="date-strong" id="primaryDateLabel">27/07/2026</span></div>
+    <div class="countdown" id="primaryCountdown" aria-live="polite">
+      <div class="cd-cell"><div class="cd-num" data-cd="d">--</div><div class="cd-lbl">Ngày</div></div>
+      <div class="cd-cell"><div class="cd-num" data-cd="h">--</div><div class="cd-lbl">Giờ</div></div>
+      <div class="cd-cell"><div class="cd-num" data-cd="m">--</div><div class="cd-lbl">Phút</div></div>
+      <div class="cd-cell"><div class="cd-num" data-cd="s">--</div><div class="cd-lbl">Giây</div></div>
+    </div>
+    <div class="primary-extra">
+      Hôm nay là <strong id="todayLabel">--/--/----</strong> · Khoảng bảo vệ TTDATN: <strong>27/07 - 02/08/2026</strong>
+    </div>
+  </section>
+
+  <h2 class="section-h">🔥 Mốc sắp tới <span class="count-pill" id="upcomingCount">0 mốc</span></h2>
+  <div class="quick-grid" id="quickGrid"></div>
+
+  <h2 class="section-h">📰 Thông tin Khoa CNTT HCMUS</h2>
+  <div class="news-panel">
+    <div class="news-head">
+      <span style="font-size:18px">🏫</span>
+      <div>
+        <div class="nh-title">Trang thông báo Khoa Công nghệ Thông tin</div>
+        <div class="nh-sub">Cập nhật trực tiếp từ fit.hcmus.edu.vn - không cần click sang trang khác</div>
+      </div>
+      <div class="nh-actions">
+        <a class="btn" href="https://www.fit.hcmus.edu.vn/vn/Default.aspx?tabid=97" target="_blank" rel="noopener">↗ Mở trang gốc</a>
+      </div>
+    </div>
+    <div class="news-frame-wrap">
+      <iframe id="newsFrame"
+              src="https://www.fit.hcmus.edu.vn/vn/Default.aspx?tabid=97"
+              referrerpolicy="no-referrer"
+              loading="lazy"
+              title="Khoa CNTT HCMUS - Thông báo"></iframe>
+    </div>
+    <div class="news-hint">
+      Nếu khung trên trống (trang khoa chặn nhúng), nhấn
+      <a href="https://www.fit.hcmus.edu.vn/vn/Default.aspx?tabid=97" target="_blank" rel="noopener">↗ Mở trang gốc</a>
+      để xem trực tiếp.
+    </div>
+  </div>
+
+  <h2 class="section-h">📅 Toàn bộ lịch trình Đợt 2</h2>
+  <div class="timeline" id="timelineList"></div>
+
+  <footer>
+    <p>Cập nhật theo lịch HCMUS Đợt 2 - 2025/2026 · Triển khai miễn phí trên GitHub Pages</p>
+    <p style="margin-top:6px">Sửa mốc trong file <code>index.html</code> nếu trường có thay đổi.</p>
+  </footer>
+</div>
+
+<script>
+  // ========= LỊCH TRÌNH ĐỢT 2 =========
+  // date: ISO yyyy-mm-dd (ngày kết thúc / hạn cuối). Đối với khoảng, dùng dateStart - dateEnd.
+  // Đặt cờ "highlight" cho các mốc quan trọng để hiển thị ở "Mốc sắp tới".
+  const milestones = [
+    { stt: 1,  name: "SV đăng ký học phần tốt nghiệp", actor: "SV", date: "2025-10-19", note: "16/10 - 19/10/2025" },
+    { stt: 2,  name: "SV đăng ký nguyện vọng đề tài tốt nghiệp", actor: "SV", date: "2025-11-12", note: "05/11 - 12/11/2025" },
+    { stt: 3,  name: "GV và Doanh nghiệp phỏng vấn sinh viên", actor: "GV, DN", date: "2025-11-30", note: "17/11 - 30/11/2025" },
+    { stt: 4,  name: "GV và DN phản hồi sinh viên được nhận đề tài", actor: "GV, DN", date: "2025-12-05", note: "Hạn cuối" },
+    { stt: 5,  name: "Khoa phản hồi GVHD với DN", actor: "TLSV", date: "2025-12-12", note: "Hạn cuối" },
+    { stt: 6,  name: "Nộp đơn đăng ký đề tài (mẫu D34)", actor: "GVHD, SV", date: "2025-12-23" },
+    { stt: 7,  name: "Thông báo DSSV đăng ký KLTN/TTTN/TTDATN", actor: "Giáo vụ", date: "2026-01-02", note: "Hạn cuối" },
+    { stt: 8,  name: "Thông báo DSSV chính thức thực hiện KLTN/TTTN/TTDATN", actor: "Giáo vụ", date: "2026-01-15", note: "Theo kết quả ĐKHP" },
+    { stt: 9,  name: "Đóng học phí học phần tốt nghiệp", actor: "SV", date: "2026-01-31", note: "Theo thông báo từ PĐT" },
+    { stt: 10, name: "Thực hiện đề tài tốt nghiệp", actor: "SV", date: "2026-07-31", note: "01/2026 - 07/2026" },
+    { stt: 11, name: "Nộp đề cương đề tài tốt nghiệp", actor: "SV", date: "2026-03-11", note: "Không tuân thủ thời hạn không được ra bảo vệ" },
+    { stt: 12, name: "Nộp báo cáo tiến độ giữa kỳ", actor: "SV", date: "2026-05-06", note: "Không tuân thủ thời hạn không được ra bảo vệ" },
+    { stt: 13, name: "Thông báo DSSV ra bảo vệ đề tài KLTN-TTTN-TTDATN", actor: "Giáo vụ", date: "2026-06-02", note: "Hạn cuối (dự kiến)" },
+    { stt: 14, name: "Thông báo thứ tự bảo vệ, GVPB, thời gian, địa điểm", actor: "Giáo vụ", date: "2026-06-12", note: "Hạn cuối", highlight: true },
+    { stt: 15, name: "Hướng dẫn tổ chức lễ bảo vệ KLTN/TTTN/TTDATN", actor: "Giáo vụ", date: "2026-06-13" },
+    { stt: 16, name: "Nộp đơn bảo vệ đề tài (mẫu D36)", actor: "SV", date: "2026-07-14", highlight: true },
+    { stt: 17, name: "Nộp KLTN-TTTN-TTDATN (trước khi bảo vệ)", actor: "SV", date: "2026-07-15", note: "Hạn cuối", highlight: true },
+    { stt: 18, name: "Phản biện đề tài tốt nghiệp", actor: "GVPB, SV", date: "2026-07-24", note: "Hạn cuối gặp GVPB. Sau ngày này không được bảo vệ.", highlight: true },
+    { stt: 19, name: "Mời GV, DN tham dự lễ bảo vệ đề tài", actor: "Giáo vụ, TLSV", date: "2026-07-20", note: "Trước ngày bảo vệ 01 tuần" },
+    { stt: 20, name: "🎯 Chương trình chuẩn BẢO VỆ TTDATN", actor: "SV, HĐ", date: "2026-08-02", dateStart: "2026-07-27", note: "27/07 - 02/08/2026", highlight: true, primary: true },
+    { stt: 21, name: "Chương trình chuẩn bảo vệ KLTN - TTTN", actor: "SV, HĐ", date: "2026-08-09", note: "27/07 - 09/08/2026" },
+    { stt: 22, name: "Cử nhân tài năng bảo vệ KLTN", actor: "SV, HĐ", date: "2026-08-16", note: "10/08 - 16/08/2026" },
+    { stt: 23, name: "Nộp KLTN-TTTN-TTDATN chính thức (sau bảo vệ)", actor: "SV", date: "2026-08-26", note: "Hạn cuối" }
+  ];
+
+  // ========= NGÀY BẢO VỆ CHÍNH =========
+  // Bạn đăng ký TTDATN nên lấy ngày bắt đầu chương trình bảo vệ TTDATN: 27/07/2026.
+  // Nếu cần đổi, sửa biến PRIMARY_DATE bên dưới.
+  const PRIMARY_DATE = new Date("2026-07-27T08:00:00+07:00");
+
+  // ========= UTILS =========
+  const pad2 = n => String(n).padStart(2, "0");
+  function fmtDate(d) {
+    return `${pad2(d.getDate())}/${pad2(d.getMonth() + 1)}/${d.getFullYear()}`;
+  }
+  function startOfDay(d) {
+    const x = new Date(d); x.setHours(0,0,0,0); return x;
+  }
+  function daysBetween(target, now) {
+    const a = startOfDay(target), b = startOfDay(now);
+    return Math.round((a - b) / 86400000);
+  }
+  function parseISO(s) {
+    // Treat as local date at 00:00 (Asia/Ho_Chi_Minh assumed since GH Pages is static)
+    return new Date(s + "T00:00:00+07:00");
+  }
+
+  // ========= COUNTDOWN CHÍNH =========
+  function tick() {
+    const now = new Date();
+    document.getElementById("todayLabel").textContent = fmtDate(now);
+
+    const diff = PRIMARY_DATE - now;
+    const cells = document.querySelectorAll("#primaryCountdown [data-cd]");
+    if (diff <= 0) {
+      cells.forEach(c => c.textContent = "00");
+      document.querySelector(".primary-label").textContent = "🎉 Đã đến ngày bảo vệ - chúc bạn thành công!";
+      return;
+    }
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff / 3600000) % 24);
+    const m = Math.floor((diff / 60000) % 60);
+    const s = Math.floor((diff / 1000) % 60);
+    cells[0].textContent = d;
+    cells[1].textContent = pad2(h);
+    cells[2].textContent = pad2(m);
+    cells[3].textContent = pad2(s);
+  }
+
+  // ========= QUICK GRID & TIMELINE =========
+  function statusOf(ms, now) {
+    const d = daysBetween(parseISO(ms.date), now);
+    if (d < 0) return { kind: "done", label: `Đã qua ${-d} ngày`, days: d };
+    if (d === 0) return { kind: "today", label: "Hôm nay!", days: d };
+    if (d <= 7) return { kind: "near", label: `Còn ${d} ngày`, days: d };
+    return { kind: "future", label: `Còn ${d} ngày`, days: d };
+  }
+
+  function renderQuick() {
+    const now = new Date();
+    const grid = document.getElementById("quickGrid");
+    const upcoming = milestones
+      .filter(m => m.highlight)
+      .map(m => ({ m, st: statusOf(m, now) }))
+      .filter(x => x.st.days >= 0)
+      .sort((a, b) => a.st.days - b.st.days);
+
+    document.getElementById("upcomingCount").textContent = upcoming.length + " mốc";
+
+    if (upcoming.length === 0) {
+      grid.innerHTML = '<div class="quick-card"><div class="qc-name">Không còn mốc highlight phía trước.</div></div>';
+      return;
+    }
+
+    grid.innerHTML = upcoming.map(({ m, st }) => {
+      const cls = st.days <= 3 ? "critical" : (st.days <= 14 ? "urgent" : "");
+      const dt = parseISO(m.date);
+      return `
+        <div class="quick-card ${cls}">
+          <div class="qc-name">${m.name}</div>
+          <div class="qc-date">${fmtDate(dt)}${m.dateStart ? ' <span style="font-size:12px;color:var(--text-dim)">(' + m.note + ')</span>' : ''}</div>
+          <div class="qc-left">${st.label}</div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function renderTimeline() {
+    const now = new Date();
+    const list = document.getElementById("timelineList");
+
+    // find next upcoming (smallest non-negative days)
+    let nextIdx = -1, nextDays = Infinity;
+    milestones.forEach((m, i) => {
+      const d = daysBetween(parseISO(m.date), now);
+      if (d >= 0 && d < nextDays) { nextDays = d; nextIdx = i; }
+    });
+
+    list.innerHTML = milestones.map((m, i) => {
+      const st = statusOf(m, now);
+      const dt = parseISO(m.date);
+      let rowCls = "tl-row";
+      let stCls = "tl-status s-future";
+      if (st.kind === "done") { rowCls += " done"; stCls = "tl-status s-done"; }
+      else if (st.kind === "today") { rowCls += " today"; stCls = "tl-status s-today"; }
+      else if (st.kind === "near") { stCls = "tl-status s-near"; }
+      if (i === nextIdx && st.kind !== "today") rowCls += " next";
+
+      const dateText = m.dateStart
+        ? `${fmtDate(parseISO(m.dateStart))} → ${fmtDate(dt)}`
+        : fmtDate(dt);
+
+      const noteHtml = m.note ? `<span class="note">${m.note}</span>` : "";
+
+      return `
+        <div class="${rowCls}">
+          <div class="tl-stt">${m.stt}</div>
+          <div class="tl-name">
+            ${m.name}
+            <span class="actor">${m.actor}</span>
+            ${noteHtml}
+          </div>
+          <div class="tl-date">${dateText}</div>
+          <div class="${stCls}">${st.label}</div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  // ========= ROTATING QUOTES (đổi ~20s/câu) =========
+  const quotes = [
+    "“Đường dài không sợ — sợ chùn chân.” ✨",
+    "“Hành trình ngàn dặm bắt đầu từ một bước chân.” — Lão Tử",
+    "“Áp lực tạo nên kim cương — không áp lực, không kim cương.”",
+    "“Thành công là tổng của những nỗ lực nhỏ lặp lại mỗi ngày.” — R. Collier",
+    "“Đừng đợi cảm hứng — hãy bắt đầu, rồi cảm hứng sẽ đến.”",
+    "“Sự kiên trì luôn chiến thắng tài năng khi tài năng không kiên trì.”",
+    "“Cố gắng hôm nay — không phải hối tiếc ngày mai.”",
+    "“Mỗi ngày một bước nhỏ — một tháng một bước nhảy lớn.”",
+    "“Đừng so sánh với ai khác — chỉ cần tốt hơn chính mình hôm qua.”",
+    "“Mọi chuyên gia đều từng là người mới bắt đầu.”",
+    "“Việc khó nhất là bắt đầu — phần còn lại chỉ là tiếp tục.”",
+    "“Thất bại là cơ hội để bắt đầu lại một cách thông minh hơn.” — H. Ford",
+    "“Code là thơ — và đề tài là tập thơ dày nhất đời SV.” 💻",
+    "“Một dòng commit hôm nay tốt hơn một deadline trắng đêm mai.”",
+    "“Bảo vệ là khoảnh khắc, chuẩn bị mới là tất cả.”",
+    "“Khó khăn hôm nay là sức mạnh ngày mai.”",
+    "“Có chí thì nên — không có chí thì… nên có chí.” 😄",
+    "“Học, học nữa, học mãi.” — V. I. Lenin",
+    "“Chúng ta là điều ta làm lặp lại — sự xuất sắc là một thói quen.” — Aristotle",
+    "“Việc lớn nhất bạn có thể làm là không bỏ cuộc trước trận cuối.”"
+  ];
+  (function rotateQuote() {
+    const el = document.getElementById("rotatingQuote");
+    if (!el) return;
+    let idx = Math.floor(Math.random() * quotes.length);
+    el.textContent = quotes[idx];
+    setInterval(() => {
+      el.classList.add("fading");
+      setTimeout(() => {
+        idx = (idx + 1) % quotes.length;
+        el.textContent = quotes[idx];
+        el.classList.remove("fading");
+      }, 600);
+    }, 20000);
+  })();
+
+  // Init
+  tick();
+  renderQuick();
+  renderTimeline();
+  setInterval(tick, 1000);
+  // Re-render lists once a minute to catch day rollovers
+  setInterval(() => { renderQuick(); renderTimeline(); }, 60000);
+</script>
+</body>
+</html>
